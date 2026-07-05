@@ -1,0 +1,27 @@
+{
+  "name": "restaurant-management-system",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/api",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:admin": "npm run dev -w apps/admin-panel",
+    "dev:customer": "npm run dev -w apps/customer-menu",
+    "build": "npm run build -w apps/api",
+    "build:api": "npm run build -w apps/api",
+    "build:admin": "npm run build -w apps/admin-panel",
+    "build:customer": "npm run build -w apps/customer-menu",
+    "test": "npm run test -w apps/api",
+    "test:api": "npm run test -w apps/api",
+    "test:admin": "npm run test -w apps/admin-panel",
+    "test:customer": "npm run test -w apps/customer-menu",
+    "lint": "npm run lint -w apps/api",
+    "typecheck": "tsc --noEmit -p apps/api/tsconfig.json"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

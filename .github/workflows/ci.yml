@@ -1,0 +1,82 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: restaurant_test
+          POSTGRES_USER: restaurant
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready -U restaurant
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+        working-directory: apps/api
+
+      - name: Run database migrations
+        run: npx prisma migrate deploy
+        working-directory: apps/api
+        env:
+          DATABASE_URL: postgresql://restaurant:test@localhost:5432/restaurant_test
+
+      - name: Lint
+        run: npm run lint
+        env:
+          DATABASE_URL: postgresql://restaurant:test@localhost:5432/restaurant_test
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Test (API)
+        run: npm run test:api -- --coverage
+        env:
+          DATABASE_URL: postgresql://restaurant:test@localhost:5432/restaurant_test
+          JWT_ACCESS_SECRET: test-access-secret
+          JWT_REFRESH_SECRET: test-refresh-secret
+          CUSTOMER_MENU_APP_URL: http://localhost:3001
+          CORS_ALLOWED_ORIGIN: http://localhost:3000
+
+      - name: Test (Admin Panel)
+        run: npm run test:admin
+        working-directory: apps/admin-panel
+
+      - name: Test (Customer Menu)
+        run: npm run test:customer
+        working-directory: apps/customer-menu
+
+      - name: Build (API)
+        run: npm run build:api
+        env:
+          DATABASE_URL: postgresql://restaurant:test@localhost:5432/restaurant_test
+
+      - name: Build (Admin Panel)
+        run: npm run build:admin
+        working-directory: apps/admin-panel
+
+      - name: Build (Customer Menu)
+        run: npm run build:customer
+        working-directory: apps/customer-menu
