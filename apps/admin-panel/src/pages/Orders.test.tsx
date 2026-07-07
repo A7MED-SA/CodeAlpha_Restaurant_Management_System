@@ -121,7 +121,7 @@ describe("OrderForm", () => {
       expect(screen.getByText("Order Summary")).toBeInTheDocument();
     });
 
-    expect(screen.getByText(/Total: \$12.99/)).toBeInTheDocument();
+    expect(screen.getByText(/Total: EGP 12.99/)).toBeInTheDocument();
 
     const placeOrderBtn = screen.getByRole("button", { name: /place order/i });
     await user.click(placeOrderBtn);
@@ -193,7 +193,7 @@ describe("OrderForm", () => {
 
     await user.keyboard("{Enter}");
     await screen.findByText("Order Summary");
-    expect(screen.getByText(/Total: \$12.99/)).toBeInTheDocument();
+    expect(screen.getByText(/Total: EGP 12.99/)).toBeInTheDocument();
   });
 
   it("shows 409 error with ingredient name", async () => {

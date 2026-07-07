@@ -96,18 +96,18 @@ export function Branches() {
       header: "Actions",
       render: (branch) =>
         user?.role === "SUPER_ADMIN" ? (
-          <div className="flex gap-2">
+          <div className="flex gap-3">
             <button
               onClick={() => setEditingBranch(branch)}
-              className="text-primary-600 hover:text-primary-800 text-sm font-medium"
+              className="text-xs font-semibold text-primary-600 hover:text-primary-800 transition-pharaoh cursor-pointer"
             >
               Edit
             </button>
             <button
               onClick={() => handleToggle(branch)}
-              className={`text-sm font-medium ${
+              className={`text-xs font-semibold transition-pharaoh cursor-pointer ${
                 branch.isActive
-                  ? "text-red-600 hover:text-red-800"
+                  ? "text-crimson hover:text-red-800"
                   : "text-green-600 hover:text-green-800"
               }`}
             >
@@ -119,16 +119,17 @@ export function Branches() {
   ];
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
+    <div className="space-y-8 animate-reveal-up">
+      <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-secondary-900">Branches</h1>
-          <p className="mt-1 text-sm text-secondary-600">Manage restaurant branches.</p>
+          <h1 className="text-2xl font-serif font-bold text-secondary-900">Branches</h1>
+          <p className="text-sm text-secondary-500 mt-1">Manage restaurant branches.</p>
+          <div className="h-0.5 w-10 bg-primary-500 mt-3" />
         </div>
         {user?.role === "SUPER_ADMIN" ? (
           <button
             onClick={() => setIsCreateOpen(true)}
-            className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors"
+            className="btn-royal cursor-pointer"
           >
             Add Branch
           </button>
@@ -136,9 +137,9 @@ export function Branches() {
       </div>
 
       {isLoading ? (
-        <div className="text-center py-12 text-secondary-500">Loading branches...</div>
+        <div className="text-center py-12 text-secondary-500 font-medium animate-pulse">Loading branches...</div>
       ) : (
-        <div className="bg-white rounded-lg border border-secondary-200">
+        <div className="stela-card overflow-hidden">
           <DataTable
             columns={columns}
             data={branches}

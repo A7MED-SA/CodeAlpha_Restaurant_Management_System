@@ -112,7 +112,7 @@ export function Menu() {
     {
       key: "price",
       header: "Price",
-      render: (item) => `$${Number(item.price).toFixed(2)}`,
+      render: (item) => `EGP ${Number(item.price).toFixed(2)}`,
     },
     {
       key: "isAvailable",
@@ -135,7 +135,7 @@ export function Menu() {
       header: "Actions",
       render: (item) =>
         user?.role === "SUPER_ADMIN" || user?.role === "BRANCH_MANAGER" ? (
-          <div className="flex gap-2">
+          <div className="flex gap-3">
             <button
               onClick={() =>
                 toggleAvailabilityMutation.mutate({
@@ -143,14 +143,14 @@ export function Menu() {
                   isAvailable: !item.isAvailable,
                 })
               }
-              className="text-sm text-secondary-600 hover:text-secondary-800 font-medium"
+              className="text-xs font-semibold text-secondary-500 hover:text-secondary-700 transition-pharaoh cursor-pointer"
               title={item.isAvailable ? "Hide from menu" : "Show on menu"}
             >
               {item.isAvailable ? "Hide" : "Show"}
             </button>
             <button
               onClick={() => setEditingItem(item)}
-              className="text-sm text-primary-600 hover:text-primary-800 font-medium"
+              className="text-xs font-semibold text-primary-600 hover:text-primary-800 transition-pharaoh cursor-pointer"
             >
               Edit
             </button>
@@ -160,7 +160,7 @@ export function Menu() {
                   deleteMutation.mutate(item.id);
                 }
               }}
-              className="text-sm text-red-600 hover:text-red-800 font-medium"
+              className="text-xs font-semibold text-crimson hover:text-red-800 transition-pharaoh cursor-pointer"
             >
               Delete
             </button>
@@ -170,16 +170,17 @@ export function Menu() {
   ];
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
+    <div className="space-y-8 animate-reveal-up">
+      <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-secondary-900">Menu Management</h1>
-          <p className="mt-1 text-sm text-secondary-600">Manage menu items, categories, and ingredients.</p>
+          <h1 className="text-2xl font-serif font-bold text-secondary-900">Menu Management</h1>
+          <p className="text-sm text-secondary-500 mt-1">Manage menu items, categories, and ingredients</p>
+          <div className="h-0.5 w-10 bg-primary-500 mt-3" />
         </div>
         {user?.role === "SUPER_ADMIN" || user?.role === "BRANCH_MANAGER" ? (
           <button
             onClick={() => setIsCreateOpen(true)}
-            className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700 transition-colors"
+            className="btn-royal cursor-pointer"
           >
             Add Menu Item
           </button>
@@ -187,15 +188,15 @@ export function Menu() {
       </div>
 
       {/* Category Tabs */}
-      <div className="flex gap-1 mb-6 bg-secondary-100 p-1 rounded-lg w-fit">
+      <div className="flex gap-1 overflow-x-auto border-b border-secondary-200">
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
-            className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
+            className={`px-4 py-2 text-sm font-medium border-b-2 transition-pharaoh cursor-pointer ${
               activeCategory === cat
-                ? "bg-white text-secondary-900 shadow-sm"
-                : "text-secondary-600 hover:text-secondary-900"
+                ? "border-primary-500 text-primary-600"
+                : "border-transparent text-secondary-400 hover:text-secondary-600"
             }`}
           >
             {cat}
@@ -204,9 +205,9 @@ export function Menu() {
       </div>
 
       {menuLoading ? (
-        <div className="text-center py-12 text-secondary-500">Loading menu...</div>
+        <div className="text-center py-12 text-secondary-500 font-medium animate-pulse">Loading menu...</div>
       ) : (
-        <div className="bg-white rounded-lg border border-secondary-200 shadow-sm">
+        <div className="stela-card overflow-hidden">
           <DataTable
             columns={columns}
             data={filteredItems}

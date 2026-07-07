@@ -27,18 +27,17 @@ export function KitchenTicketCard({ order, onStatusChange, pending }: KitchenTic
 
   return (
     <div
-      className={`bg-white border-2 rounded-lg p-6 shadow-md ${
-        isUrgent ? "border-red-400" : "border-secondary-200"
+      className={`bg-white border p-5 transition-pharaoh ${
+        isUrgent
+          ? "border-secondary-200 border-l-4 border-l-red-500 shadow-md"
+          : "border-secondary-200 border-l-4 border-l-primary-400 hover:shadow-md"
       }`}
     >
-      <div className="flex items-center justify-between mb-4">
-        <div>
-          <span className="text-sm text-secondary-500">Order #</span>
-          <span className="ml-1 text-base font-medium text-secondary-700">{order.id.slice(0, 8)}</span>
-        </div>
+      <div className="flex items-center justify-between mb-3">
+        <span className="text-xs text-secondary-400 font-mono">#{order.id.slice(0, 8)}</span>
         <span
-          className={`px-3 py-1 rounded-md text-sm font-medium ${
-            isUrgent ? "bg-red-100 text-red-800" : "bg-secondary-100 text-secondary-700"
+          className={`px-2 py-0.5 text-xs font-semibold ${
+            isUrgent ? "text-red-600 bg-red-50" : "text-secondary-500 bg-secondary-50"
           }`}
         >
           {elapsed}
@@ -46,27 +45,27 @@ export function KitchenTicketCard({ order, onStatusChange, pending }: KitchenTic
       </div>
 
       <div className="mb-4">
-        <span className="text-secondary-500 text-lg">Table</span>
-        <span className="ml-2 text-4xl font-bold text-secondary-900">{order.table.tableNumber}</span>
+        <span className="text-xs text-secondary-400">Table</span>
+        <span className="ml-2 text-2xl font-serif font-bold text-secondary-900">{order.table.tableNumber}</span>
       </div>
 
       <div className="space-y-2 mb-4">
         {order.items.map((item, idx) => (
           <div key={item.id ?? idx} className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-secondary-900">{item.quantity}x</span>
-            <span className="text-xl text-secondary-700">{item.menuItem.name}</span>
-            {item.notes && <span className="text-base text-secondary-400 italic">— {item.notes}</span>}
+            <span className="text-sm font-semibold text-secondary-900">{item.quantity}x</span>
+            <span className="text-sm text-secondary-700">{item.menuItem.name}</span>
+            {item.notes && <span className="text-xs text-secondary-400 italic">— {item.notes}</span>}
           </div>
         ))}
       </div>
 
-      <div className="flex gap-3 pt-4 border-t">
+      <div className="pt-3 border-t border-secondary-100">
         {order.status === "PENDING" && (
           <button
             type="button"
             onClick={() => onStatusChange(order.id, "PREPARING")}
             disabled={pending}
-            className="flex-1 px-4 py-3 text-lg font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+            className="btn-royal w-full py-2 text-xs"
           >
             Start Preparing
           </button>
@@ -76,13 +75,13 @@ export function KitchenTicketCard({ order, onStatusChange, pending }: KitchenTic
             type="button"
             onClick={() => onStatusChange(order.id, "READY")}
             disabled={pending}
-            className="flex-1 px-4 py-3 text-lg font-semibold text-white bg-green-600 rounded-lg hover:bg-green-700 transition-colors disabled:opacity-50"
+            className="w-full py-2 text-xs font-semibold text-white bg-nile-emerald border border-nile-emerald hover:bg-nile-emerald-light transition-pharaoh cursor-pointer disabled:opacity-50"
           >
             Mark Ready
           </button>
         )}
         {order.status === "READY" && (
-          <div className="flex-1 px-4 py-3 text-lg font-semibold text-green-700 bg-green-50 rounded-lg text-center">
+          <div className="text-center text-xs font-semibold text-emerald-600 bg-emerald-50 py-2 border border-emerald-200">
             Ready for pickup
           </div>
         )}

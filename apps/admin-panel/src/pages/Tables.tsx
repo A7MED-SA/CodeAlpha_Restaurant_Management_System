@@ -97,16 +97,17 @@ export function Tables() {
   }
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
+    <div className="space-y-8 animate-reveal-up">
+      <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-secondary-900">Tables</h1>
-          <p className="mt-1 text-sm text-secondary-600">Manage restaurant tables and floor layout.</p>
+          <h1 className="text-2xl font-serif font-bold text-secondary-900">Tables</h1>
+          <p className="text-sm text-secondary-500 mt-1">Manage restaurant tables and floor layout</p>
+          <div className="h-0.5 w-10 bg-primary-500 mt-3" />
         </div>
         {user?.role === "SUPER_ADMIN" || user?.role === "BRANCH_MANAGER" ? (
           <button
             onClick={() => setIsCreateOpen(true)}
-            className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors"
+            className="btn-royal cursor-pointer"
           >
             Add Table
           </button>
@@ -114,9 +115,9 @@ export function Tables() {
       </div>
 
       {isLoading ? (
-        <div className="text-center py-12 text-secondary-500">Loading tables...</div>
+        <div className="text-center py-12 text-secondary-500 animate-pulse font-medium">Loading tables...</div>
       ) : (
-        <div className="bg-white rounded-lg border border-secondary-200 p-6">
+        <div className="stela-card p-6">
           <TableMap
             tables={tables}
             onSelect={setSelectedTable}
@@ -127,14 +128,14 @@ export function Tables() {
 
       {/* Selected Table Action Panel */}
       {selectedTable && (
-        <div className="mt-6 bg-white rounded-lg border border-secondary-200 p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-secondary-900">
+        <div className="stela-card p-6 animate-reveal-up">
+          <div className="flex items-center justify-between mb-5 pb-3 border-b border-secondary-200">
+            <h2 className="text-lg font-serif font-semibold text-secondary-900">
               Table {selectedTable.tableNumber} — Actions
             </h2>
             <button
               onClick={() => setSelectedTable(null)}
-              className="text-secondary-400 hover:text-secondary-600 transition-colors"
+              className="p-1 text-secondary-400 hover:text-secondary-600 transition-pharaoh cursor-pointer"
               aria-label="Close panel"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -162,7 +163,7 @@ export function Tables() {
             {user?.role === "SUPER_ADMIN" || user?.role === "BRANCH_MANAGER" ? (
               <button
                 onClick={() => setEditingTable(selectedTable)}
-                className="px-4 py-2 text-sm font-medium text-secondary-700 bg-secondary-100 rounded-md hover:bg-secondary-200 transition-colors"
+                className="btn-granite cursor-pointer text-xs"
               >
                 Edit
               </button>
@@ -170,14 +171,14 @@ export function Tables() {
             {selectedTable.status === "AVAILABLE" && (
               <button
                 onClick={() => setOrderTable(selectedTable)}
-                className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700 transition-colors"
+                className="btn-royal cursor-pointer text-xs"
               >
                 Create Order
               </button>
             )}
             <button
               onClick={() => handlePrintQR(selectedTable)}
-              className="px-4 py-2 text-sm font-medium text-secondary-700 bg-secondary-100 rounded-md hover:bg-secondary-200 transition-colors"
+              className="btn-ghost cursor-pointer text-xs"
             >
               Print QR
             </button>
@@ -188,12 +189,12 @@ export function Tables() {
                   statusMutation.mutate({ id: selectedTable.id, status: newStatus })
                 }
                 disabled={statusMutation.isPending}
-                className={`px-4 py-2 text-sm font-medium rounded-md transition-colors disabled:opacity-50 ${
+                className={`btn-ghost cursor-pointer text-xs ${
                   newStatus === "AVAILABLE"
-                    ? "text-green-700 bg-green-50 hover:bg-green-100"
+                    ? "text-emerald-700 border-emerald-200 hover:bg-emerald-50"
                     : newStatus === "OCCUPIED"
-                    ? "text-red-700 bg-red-50 hover:bg-red-100"
-                    : "text-yellow-700 bg-yellow-50 hover:bg-yellow-100"
+                    ? "text-red-700 border-red-200 hover:bg-red-50"
+                    : "text-primary-700 border-primary-200 hover:bg-primary-50"
                 }`}
               >
                 {statusMutation.isPending ? "Changing..." : `Set ${newStatus.charAt(0) + newStatus.slice(1).toLowerCase()}`}
@@ -208,15 +209,15 @@ export function Tables() {
       )}
 
       {/* Legend */}
-      <div className="mt-4 flex items-center gap-4 text-sm text-secondary-600">
+      <div className="flex items-center gap-4 text-xs text-secondary-500">
         <span className="flex items-center gap-1.5">
-          <span className="inline-block w-3 h-3 rounded bg-green-300"></span> Available
+          <span className="inline-block w-2.5 h-2.5 bg-emerald-400 rounded-sm"></span> Available
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block w-3 h-3 rounded bg-red-300"></span> Occupied
+          <span className="inline-block w-2.5 h-2.5 bg-red-400 rounded-sm"></span> Occupied
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block w-3 h-3 rounded bg-yellow-300"></span> Reserved
+          <span className="inline-block w-2.5 h-2.5 bg-primary-400 rounded-sm"></span> Reserved
         </span>
       </div>
 

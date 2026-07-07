@@ -109,7 +109,7 @@ export function Reservations() {
         r.status === "CONFIRMED" ? (
           <button
             onClick={() => setCancellingId(r.id)}
-            className="text-red-600 hover:text-red-800 text-sm font-medium"
+            className="text-xs font-semibold text-crimson hover:text-red-800 transition-pharaoh cursor-pointer"
           >
             Cancel
           </button>
@@ -118,22 +118,23 @@ export function Reservations() {
   ];
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
+    <div className="space-y-8 animate-reveal-up">
+      <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-secondary-900">Reservations</h1>
-          <p className="mt-1 text-sm text-secondary-600">Manage table reservations.</p>
+          <h1 className="text-2xl font-serif font-bold text-secondary-900">Reservations</h1>
+          <p className="text-sm text-secondary-500 mt-1">Manage table reservations.</p>
+          <div className="h-0.5 w-10 bg-primary-500 mt-3" />
         </div>
         <button
           onClick={() => setIsCreateOpen(true)}
-          className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors"
+          className="btn-royal cursor-pointer"
         >
           Create Reservation
         </button>
       </div>
 
-      <div className="mb-4">
-        <label htmlFor="dateFilter" className="text-sm font-medium text-secondary-700 mr-2">
+      <div className="flex items-center">
+        <label htmlFor="dateFilter" className="text-xs font-semibold text-secondary-500 uppercase tracking-wider mr-3">
           Filter by date:
         </label>
         <input
@@ -141,14 +142,14 @@ export function Reservations() {
           type="date"
           value={filterDate}
           onChange={(e) => setFilterDate(e.target.value)}
-          className="rounded-md border border-secondary-300 px-3 py-1.5 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="px-3 py-1.5 text-sm"
         />
       </div>
 
       {isLoading ? (
-        <div className="text-center py-12 text-secondary-500">Loading reservations...</div>
+        <div className="text-center py-12 text-secondary-500 font-medium animate-pulse">Loading reservations...</div>
       ) : (
-        <div className="bg-white rounded-lg border border-secondary-200">
+        <div className="stela-card overflow-hidden">
           <DataTable
             columns={columns}
             data={reservations}
@@ -160,7 +161,7 @@ export function Reservations() {
 
       <Modal isOpen={isCreateOpen} onClose={() => { setIsCreateOpen(false); setServerError(""); }} title="Create Reservation" size="md">
         {serverError && (
-          <div className="mb-4 p-3 rounded-md bg-red-50 text-red-700 text-sm" role="alert">
+          <div className="rounded-none border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700 uppercase tracking-wider mb-4" role="alert">
             {serverError}
           </div>
         )}
@@ -174,14 +175,14 @@ export function Reservations() {
 
       <Modal isOpen={!!cancellingId} onClose={() => setCancellingId(null)} title="Cancel Reservation">
         <div className="space-y-4">
-          <p className="text-sm text-secondary-600">
+          <p className="text-sm text-secondary-700 font-medium">
             Are you sure you want to cancel this reservation?
           </p>
           <div className="flex justify-end gap-3">
             <button
               type="button"
               onClick={() => setCancellingId(null)}
-              className="px-4 py-2 text-sm font-medium text-secondary-700 bg-secondary-100 rounded-lg hover:bg-secondary-200 transition-colors"
+              className="btn-ghost cursor-pointer"
             >
               Keep Reservation
             </button>
@@ -189,7 +190,7 @@ export function Reservations() {
               type="button"
               onClick={() => cancellingId && cancelMutation.mutate(cancellingId)}
               disabled={cancelMutation.isPending}
-              className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 disabled:opacity-50 transition-colors"
+              className="btn-danger cursor-pointer disabled:opacity-50"
             >
               {cancelMutation.isPending ? "Cancelling..." : "Cancel Reservation"}
             </button>

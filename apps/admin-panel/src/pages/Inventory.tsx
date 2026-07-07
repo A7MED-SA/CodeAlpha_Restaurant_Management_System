@@ -113,18 +113,18 @@ export function Inventory() {
       key: "actions",
       header: "Actions",
       render: (item) => (
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           {user?.role === "SUPER_ADMIN" || user?.role === "BRANCH_MANAGER" ? (
             <>
               <button
                 onClick={() => setRestockingItem(item)}
-                className="text-sm text-green-600 hover:text-green-800 font-medium"
+                className="text-xs uppercase tracking-wider font-bold text-emerald-600 hover:text-emerald-800 transition-colors cursor-pointer"
               >
                 Restock
               </button>
               <button
                 onClick={() => setEditingItem(item)}
-                className="text-sm text-primary-600 hover:text-primary-800 font-medium"
+                className="text-xs uppercase tracking-wider font-bold text-primary-600 hover:text-primary-800 transition-colors cursor-pointer"
               >
                 Edit
               </button>
@@ -136,23 +136,24 @@ export function Inventory() {
   ];
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
+    <div className="space-y-8 animate-reveal-up">
+      <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-secondary-900">Inventory</h1>
-          <p className="mt-1 text-sm text-secondary-600">Manage stock levels and suppliers.</p>
+          <h1 className="text-2xl font-serif font-bold text-secondary-900">Inventory</h1>
+          <p className="text-sm text-secondary-500 mt-1">Manage stock levels and suppliers</p>
+          <div className="h-0.5 w-10 bg-primary-500 mt-3" />
         </div>
         {user?.role === "SUPER_ADMIN" || user?.role === "BRANCH_MANAGER" ? (
           <button
             onClick={() => setIsCreateOpen(true)}
-            className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700 transition-colors"
+            className="btn-royal cursor-pointer"
           >
             Add Item
           </button>
         ) : null}
       </div>
 
-      <div className="bg-white rounded-lg border border-secondary-200 shadow-sm">
+      <div className="stela-card overflow-hidden">
         <DataTable
           columns={columns}
           data={items}
@@ -162,7 +163,7 @@ export function Inventory() {
       </div>
 
       {isLoading && (
-        <div className="text-center py-12 text-secondary-500">Loading inventory...</div>
+        <div className="text-center py-12 text-secondary-400 text-sm animate-shimmer">Loading inventory...</div>
       )}
 
       {/* Create Modal */}
@@ -209,7 +210,7 @@ export function Inventory() {
               Current stock: <span className="font-medium">{Number(restockingItem.quantityInStock)}</span> {restockingItem.unit}
             </p>
             <div>
-              <label htmlFor="restockQty" className="block text-sm font-medium text-secondary-700">
+              <label htmlFor="restockQty" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
                 Quantity to Add
               </label>
               <input
@@ -219,16 +220,16 @@ export function Inventory() {
                 min="0.01"
                 value={restockQty}
                 onChange={(e) => setRestockQty(e.target.value)}
-                className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                className="w-full"
               />
             </div>
-            <div className="flex justify-end gap-3">
+            <div className="flex justify-end gap-3 mt-4 pt-4 border-t border-secondary-100">
               <button
                 onClick={() => {
                   setRestockingItem(null);
                   setRestockQty("");
                 }}
-                className="px-4 py-2 text-sm font-medium text-secondary-700 bg-secondary-100 rounded-md hover:bg-secondary-200 transition-colors"
+                className="btn-ghost cursor-pointer"
               >
                 Cancel
               </button>
@@ -240,7 +241,7 @@ export function Inventory() {
                   }
                 }}
                 disabled={!restockQty || parseFloat(restockQty) <= 0 || restockMutation.isPending}
-                className="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-md hover:bg-green-700 disabled:opacity-50 transition-colors"
+                className="btn-royal cursor-pointer"
               >
                 {restockMutation.isPending ? "Restocking..." : "Restock"}
               </button>

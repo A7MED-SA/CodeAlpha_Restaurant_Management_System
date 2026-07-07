@@ -91,15 +91,15 @@ export function OrderForm({ tableId, tableNumber, onSuccess, onCancel }: OrderFo
     <Modal isOpen={true} onClose={onCancel} title={`New Order - Table ${tableNumber}`} size="lg">
       <form onSubmit={e => { e.preventDefault(); onSubmit(); }} className="space-y-4">
         {error && (
-          <div className="p-3 text-sm text-red-600 bg-red-50 rounded-md" role="alert">
+          <div className="border border-red-200 bg-red-50 p-3 text-sm text-red-600" role="alert">
             {error}
           </div>
         )}
 
         {/* Menu Browser */}
-        <div className="border rounded-lg overflow-hidden max-h-96 flex flex-col">
-          <div className="border-b bg-secondary-50 px-4 py-2 overflow-x-auto">
-            <nav className="flex gap-2 whitespace-nowrap" role="tablist" aria-label="Menu categories">
+        <div className="border border-secondary-200 overflow-hidden max-h-96 flex flex-col">
+          <div className="border-b border-secondary-200 bg-secondary-50/50 px-4 overflow-x-auto">
+            <nav className="flex gap-1 whitespace-nowrap" role="tablist" aria-label="Menu categories">
               {categories.map(cat => (
                 <button
                   key={cat}
@@ -107,10 +107,10 @@ export function OrderForm({ tableId, tableNumber, onSuccess, onCancel }: OrderFo
                   role="tab"
                   aria-selected={activeCategory === cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                  className={`px-3 py-2 text-sm font-medium border-b-2 transition-pharaoh cursor-pointer ${
                     activeCategory === cat
-                      ? "bg-primary-600 text-white"
-                      : "text-secondary-600 hover:bg-secondary-100"
+                      ? "border-primary-500 text-primary-600"
+                      : "border-transparent text-secondary-400 hover:text-secondary-600"
                   }`}
                 >
                   {cat}
@@ -119,9 +119,9 @@ export function OrderForm({ tableId, tableNumber, onSuccess, onCancel }: OrderFo
             </nav>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="flex-1 overflow-y-auto p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {filteredItems.length === 0 ? (
-              <div className="col-span-full text-center py-8 text-secondary-500">
+              <div className="col-span-full text-center py-8 text-secondary-400 text-sm">
                 No items available in this category
               </div>
             ) : (
@@ -130,12 +130,12 @@ export function OrderForm({ tableId, tableNumber, onSuccess, onCancel }: OrderFo
                   key={item.id}
                   type="button"
                   onClick={() => addToCart(item)}
-                  className="text-left p-3 border rounded-lg hover:bg-secondary-50 transition-colors"
+                  className="text-left p-3 border border-secondary-200 hover:border-primary-400 transition-pharaoh cursor-pointer"
                 >
-                  <div className="font-medium text-secondary-900">{item.name}</div>
-                  {item.description && <div className="text-sm text-secondary-500 mt-1 line-clamp-2">{item.description}</div>}
+                  <div className="font-semibold text-sm text-secondary-900">{item.name}</div>
+                  {item.description && <div className="text-xs text-secondary-500 mt-1 line-clamp-2 leading-relaxed">{item.description}</div>}
                   <div className="mt-2 flex items-center justify-between">
-                    <span className="font-semibold text-primary-600">${Number(item.price).toFixed(2)}</span>
+                    <span className="font-semibold text-primary-600">EGP {Number(item.price).toFixed(2)}</span>
                     <Badge variant="success">Add</Badge>
                   </div>
                 </button>
@@ -145,23 +145,23 @@ export function OrderForm({ tableId, tableNumber, onSuccess, onCancel }: OrderFo
         </div>
 
         {/* Cart */}
-        <div className="border rounded-lg p-4 bg-secondary-50">
-          <h3 className="font-semibold text-secondary-900 mb-3">Order Summary</h3>
+        <div className="border border-secondary-200 p-4 bg-secondary-50/30">
+          <h3 className="font-serif font-semibold text-secondary-900 mb-3">Order Summary</h3>
           {cart.length === 0 ? (
-            <p className="text-secondary-500 text-center py-4">No items added yet</p>
+            <p className="text-secondary-400 text-center py-6 text-sm">No items added yet</p>
           ) : (
             <div className="space-y-3 max-h-60 overflow-y-auto">
               {cart.map(item => (
-                <div key={item.menuItemId} className="bg-white p-3 rounded border flex flex-col sm:flex-row sm:items-center gap-2">
+                <div key={item.menuItemId} className="bg-white p-3 border border-secondary-100 flex flex-col sm:flex-row sm:items-center gap-2">
                   <div className="flex-1 min-w-0">
-                    <div className="font-medium text-secondary-900 truncate">{item.name}</div>
-                    <div className="text-sm text-secondary-500">${item.unitPrice.toFixed(2)} each</div>
+                    <div className="font-medium text-sm text-secondary-900 truncate">{item.name}</div>
+                    <div className="text-xs text-secondary-500">EGP {item.unitPrice.toFixed(2)} each</div>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.menuItemId, -1)}
-                      className="w-8 h-8 rounded border flex items-center justify-center hover:bg-secondary-100"
+                      className="w-8 h-8 border border-secondary-200 flex items-center justify-center hover:bg-secondary-50 transition-pharaoh cursor-pointer"
                       aria-label="Decrease quantity"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12h-15" /></svg>
@@ -170,7 +170,7 @@ export function OrderForm({ tableId, tableNumber, onSuccess, onCancel }: OrderFo
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.menuItemId, 1)}
-                      className="w-8 h-8 rounded border flex items-center justify-center hover:bg-secondary-100"
+                      className="w-8 h-8 border border-secondary-200 flex items-center justify-center hover:bg-secondary-50 transition-pharaoh cursor-pointer"
                       aria-label="Increase quantity"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
@@ -178,28 +178,28 @@ export function OrderForm({ tableId, tableNumber, onSuccess, onCancel }: OrderFo
                     <button
                       type="button"
                       onClick={() => removeFromCart(item.menuItemId)}
-                      className="w-8 h-8 rounded text-red-600 hover:bg-red-50 flex items-center justify-center"
+                      className="w-8 h-8 text-crimson hover:bg-red-50 flex items-center justify-center transition-pharaoh cursor-pointer"
                       aria-label="Remove item"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>
                   </div>
                   <div className="sm:w-24 text-right font-semibold text-secondary-900">
-                    ${(item.unitPrice * item.quantity).toFixed(2)}
+                    EGP {(item.unitPrice * item.quantity).toFixed(2)}
                   </div>
                 </div>
               ))}
             </div>
           )}
 
-          <div className="mt-4 pt-4 border-t flex justify-between items-center">
-            <span className="text-lg font-semibold text-secondary-900">Total: ${total.toFixed(2)}</span>
+          <div className="mt-4 pt-4 border-t border-secondary-200 flex justify-between items-center">
+            <span className="text-lg font-serif font-semibold text-secondary-900">Total: EGP {total.toFixed(2)}</span>
             <button
               type="submit"
               disabled={cart.length === 0 || createMutation.isPending}
-              className="px-6 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-royal cursor-pointer"
             >
-              {createMutation.isPending ? "Creating..." : `Place Order - $${total.toFixed(2)}`}
+              {createMutation.isPending ? "Creating..." : `Place Order - EGP ${total.toFixed(2)}`}
             </button>
           </div>
         </div>

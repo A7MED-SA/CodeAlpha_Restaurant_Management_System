@@ -1,25 +1,204 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-50: #fffbeb;
-  --color-primary-100: #fef3c7;
-  --color-primary-200: #fde68a;
-  --color-primary-300: #fcd34d;
-  --color-primary-400: #fbbf24;
-  --color-primary-500: #f59e0b;
-  --color-primary-600: #d97706;
-  --color-primary-700: #b45309;
-  --color-primary-800: #92400e;
-  --color-primary-900: #78350f;
+  --color-primary-50: #fffcf5;
+  --color-primary-100: #f7ecd5;
+  --color-primary-200: #eecfa2;
+  --color-primary-300: #e2ad6c;
+  --color-primary-400: #d38c3e;
+  --color-primary-500: #c5a059;
+  --color-primary-600: #775a19;
+  --color-primary-700: #654c15;
+  --color-primary-800: #503c10;
+  --color-primary-900: #3e2f0d;
+  --color-primary-950: #251c08;
 
-  --color-secondary-50: #f8fafc;
-  --color-secondary-100: #f1f5f9;
-  --color-secondary-200: #e2e8f0;
-  --color-secondary-300: #cbd5e1;
-  --color-secondary-400: #94a3b8;
-  --color-secondary-500: #64748b;
-  --color-secondary-600: #475569;
-  --color-secondary-700: #334155;
-  --color-secondary-800: #1e293b;
-  --color-secondary-900: #0f172a;
+  --color-secondary-50: #fbf9f4;
+  --color-secondary-100: #f5eae0;
+  --color-secondary-200: #e8d8c8;
+  --color-secondary-300: #d1c5b4;
+  --color-secondary-400: #7f7667;
+  --color-secondary-500: #5f5e5e;
+  --color-secondary-600: #4e4639;
+  --color-secondary-700: #34302a;
+  --color-secondary-800: #1e1b16;
+  --color-secondary-900: #111111;
+  --color-secondary-950: #0c0c0c;
+
+  --color-royal-gold: #d4af37;
+  --color-lapis-lazuli: #0f2b5c;
+
+  --font-serif: "EB Garamond", serif;
+  --font-sans: "Hanken Grotesk", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-secondary-50);
+    color: var(--color-secondary-800);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Double matrix pyramid design */
+.bg-hieroglyph-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 5 L55 30 L30 55 L5 30 Z M30 15 L45 30 L30 45 L15 30 Z' fill='none' stroke='%23c5a059' stroke-width='0.75' stroke-opacity='0.08'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Elegant Lotus flower design for empty states */
+.bg-lotus-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 10 C43 25 58 25 58 37 C58 49 40 57 40 70 C40 57 22 49 22 37 C22 25 37 25 40 10 Z M40 28 C45 38 45 42 40 50 C35 42 35 38 40 28 Z' fill='none' stroke='%23d4af37' stroke-width='0.75' stroke-opacity='0.06'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Alabaster & Gold double-bezel card structure */
+.double-bezel {
+  position: relative;
+  border-radius: 0;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--color-primary-500) 0%, transparent 50%, var(--color-primary-600) 100%);
+  box-shadow: 0 4px 20px rgba(119, 90, 25, 0.08);
+}
+
+.double-bezel-inner {
+  background: #ffffff;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+/* Royal Cartouche oval heading styling */
+.pharaoh-cartouche {
+  display: inline-block;
+  border: 2px solid var(--color-royal-gold);
+  border-radius: 9999px;
+  padding: 0.35rem 1.75rem;
+  background: linear-gradient(135deg, var(--color-secondary-900), #222222);
+  color: var(--color-primary-100);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+}
+
+/* Radical premium cards with brass corners */
+.pharaoh-card-luxury {
+  background: #ffffff;
+  border: 2px solid var(--color-secondary-200);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 10px rgba(119, 90, 25, 0.04);
+}
+
+.pharaoh-card-luxury::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 1px solid var(--color-primary-500);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.pharaoh-card-luxury:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary-500);
+  box-shadow: 0 10px 25px rgba(197, 160, 89, 0.15);
+}
+
+.pharaoh-card-luxury:hover::before {
+  opacity: 1;
+}
+
+/* Obsidian Button style */
+.pharaoh-btn-obsidian {
+  background: var(--color-secondary-900);
+  border: 2px solid var(--color-royal-gold);
+  color: var(--color-primary-100);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 4px rgba(212, 175, 55, 0.4);
+}
+
+.pharaoh-btn-obsidian:hover:not(:disabled) {
+  background: #222222;
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.35);
+  border-color: #ffffff;
+}
+
+.pharaoh-btn-obsidian:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Ledger inputs */
+.pharaoh-input {
+  border-top-width: 0;
+  border-left-width: 0;
+  border-right-width: 0;
+  border-bottom-width: 2px;
+  border-radius: 0;
+  border-color: var(--color-secondary-200);
+  background-color: transparent;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.pharaoh-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-royal-gold);
+  background-color: rgba(197, 160, 89, 0.03);
+  box-shadow: none;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.transition-cubic {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Universal Pharaonic Inputs Override */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  border-top-width: 0 !important;
+  border-left-width: 0 !important;
+  border-right-width: 0 !important;
+  border-bottom-width: 2px !important;
+  border-radius: 0px !important;
+  border-color: var(--color-secondary-300) !important;
+  background-color: rgba(253, 251, 247, 0.6) !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-bottom-color: var(--color-royal-gold) !important;
+  background-color: rgba(197, 160, 89, 0.06) !important;
+  box-shadow: none !important;
 }

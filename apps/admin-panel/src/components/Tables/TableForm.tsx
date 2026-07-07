@@ -23,14 +23,14 @@ export function TableForm({ initialData, onSubmit, onCancel, isLoading }: TableF
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
-        <label htmlFor="tableNumber" className="block text-sm font-medium text-secondary-700">
+        <label htmlFor="tableNumber" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Table Number
         </label>
         <input
           id="tableNumber"
           type="number"
           {...register("tableNumber", { valueAsNumber: true })}
-          className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full"
         />
         {errors.tableNumber && (
           <p className="mt-1 text-sm text-red-600">{errors.tableNumber.message}</p>
@@ -38,32 +38,32 @@ export function TableForm({ initialData, onSubmit, onCancel, isLoading }: TableF
       </div>
 
       <div>
-        <label htmlFor="capacity" className="block text-sm font-medium text-secondary-700">
+        <label htmlFor="capacity" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Capacity
         </label>
         <input
           id="capacity"
           type="number"
           {...register("capacity", { valueAsNumber: true })}
-          className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full"
         />
         {errors.capacity && (
           <p className="mt-1 text-sm text-red-600">{errors.capacity.message}</p>
         )}
       </div>
 
-      <div className="flex justify-end gap-3 pt-2">
+      <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-secondary-100">
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 text-sm font-medium text-secondary-700 bg-secondary-100 rounded-md hover:bg-secondary-200 transition-colors"
+          className="btn-ghost cursor-pointer"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={!isValid || isLoading}
-          className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700 disabled:opacity-50 transition-colors"
+          className="btn-royal cursor-pointer"
         >
           {isLoading ? "Saving..." : initialData ? "Update" : "Add Table"}
         </button>

@@ -2,16 +2,16 @@ import { Link } from "react-router-dom";
 
 export function Unauthorized() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-secondary-50">
-      <div className="text-center">
-        <h1 className="text-6xl font-bold text-red-600">403</h1>
-        <p className="mt-4 text-lg text-secondary-700">Access Denied</p>
-        <p className="mt-2 text-sm text-secondary-500">
-          You don't have permission to access this page.
+    <div className="min-h-[60vh] flex items-center justify-center animate-reveal-up">
+      <div className="stela-card max-w-sm w-full p-8 text-center">
+        <p className="text-6xl font-serif font-bold text-crimson">403</p>
+        <p className="text-lg font-serif font-semibold text-secondary-900 mt-4">Access Denied</p>
+        <p className="text-sm text-secondary-500 mt-2">
+          You do not have the credentials to access this area.
         </p>
         <Link
           to="/dashboard"
-          className="mt-6 inline-block rounded-md bg-primary-600 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-700"
+          className="btn-ghost mt-6 inline-flex"
         >
           Back to Dashboard
         </Link>

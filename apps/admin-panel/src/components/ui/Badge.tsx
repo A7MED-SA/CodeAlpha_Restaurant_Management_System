@@ -6,17 +6,17 @@ interface BadgeProps {
 }
 
 const variantClasses: Record<string, string> = {
-  success: "bg-green-100 text-green-800",
-  danger: "bg-red-100 text-red-800",
-  warning: "bg-yellow-100 text-yellow-800",
-  neutral: "bg-secondary-100 text-secondary-800",
-  info: "bg-blue-100 text-blue-800",
+  success: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  danger: "bg-red-50 text-red-700 border-red-200",
+  warning: "bg-amber-50 text-amber-700 border-amber-200",
+  neutral: "bg-secondary-50 text-secondary-600 border-secondary-200",
+  info: "bg-sky-50 text-sky-700 border-sky-200",
 };
 
 export function Badge({ children, variant = "neutral" }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${variantClasses[variant]}`}
+      className={`inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-sm border ${variantClasses[variant]}`}
     >
       {children}
     </span>

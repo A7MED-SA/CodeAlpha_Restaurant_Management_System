@@ -11,7 +11,8 @@
     "lint": "eslint src/",
     "typecheck": "tsc --noEmit",
     "generate:swagger": "tsx -e \"import { swaggerSpec } from './src/config/swagger'; const fs = require('fs'); fs.writeFileSync('swagger-output.json', JSON.stringify(swaggerSpec, null, 2)); console.log('swagger-output.json generated');\"",
-    "prisma:seed:demo": "tsx prisma/seed-demo.ts"
+    "prisma:seed:demo": "tsx prisma/seed-demo.ts",
+    "prisma:seed:demo": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
@@ -26,9 +27,6 @@
     "swagger-jsdoc": "^6.3.0",
     "swagger-ui-express": "^5.0.1",
     "zod": "^3.23.8"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",

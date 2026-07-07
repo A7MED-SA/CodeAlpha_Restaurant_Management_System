@@ -61,13 +61,13 @@ export function BranchForm({ branch, onSubmit, onCancel }: BranchFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {serverError && (
-        <div className="p-3 rounded-md bg-red-50 text-red-700 text-sm" role="alert">
+        <div className="border border-red-200 bg-red-50 p-3 text-xs text-red-700" role="alert">
           {serverError}
         </div>
       )}
 
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-secondary-700 mb-1">
+        <label htmlFor="name" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Branch Name
         </label>
         <input
@@ -76,9 +76,7 @@ export function BranchForm({ branch, onSubmit, onCancel }: BranchFormProps) {
           type="text"
           value={formData.name}
           onChange={handleChange}
-          className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-            errors.name ? "border-red-500" : "border-secondary-300"
-          }`}
+          className="w-full"
           aria-invalid={!!errors.name}
           aria-describedby={errors.name ? "name-error" : undefined}
         />
@@ -88,7 +86,7 @@ export function BranchForm({ branch, onSubmit, onCancel }: BranchFormProps) {
       </div>
 
       <div>
-        <label htmlFor="address" className="block text-sm font-medium text-secondary-700 mb-1">
+        <label htmlFor="address" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Address
         </label>
         <input
@@ -97,9 +95,7 @@ export function BranchForm({ branch, onSubmit, onCancel }: BranchFormProps) {
           type="text"
           value={formData.address}
           onChange={handleChange}
-          className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-            errors.address ? "border-red-500" : "border-secondary-300"
-          }`}
+          className="w-full"
           aria-invalid={!!errors.address}
           aria-describedby={errors.address ? "address-error" : undefined}
         />
@@ -109,7 +105,7 @@ export function BranchForm({ branch, onSubmit, onCancel }: BranchFormProps) {
       </div>
 
       <div>
-        <label htmlFor="phone" className="block text-sm font-medium text-secondary-700 mb-1">
+        <label htmlFor="phone" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Phone
         </label>
         <input
@@ -118,9 +114,7 @@ export function BranchForm({ branch, onSubmit, onCancel }: BranchFormProps) {
           type="text"
           value={formData.phone}
           onChange={handleChange}
-          className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 ${
-            errors.phone ? "border-red-500" : "border-secondary-300"
-          }`}
+          className="w-full"
           aria-invalid={!!errors.phone}
           aria-describedby={errors.phone ? "phone-error" : undefined}
         />
@@ -129,18 +123,18 @@ export function BranchForm({ branch, onSubmit, onCancel }: BranchFormProps) {
         )}
       </div>
 
-      <div className="flex justify-end gap-3 pt-4">
+      <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-secondary-100">
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 text-sm font-medium text-secondary-700 bg-secondary-100 rounded-lg hover:bg-secondary-200 transition-colors"
+          className="btn-ghost cursor-pointer"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 disabled:opacity-50 transition-colors"
+          className="btn-royal cursor-pointer"
         >
           {isSubmitting ? "Saving..." : branch ? "Update Branch" : "Create Branch"}
         </button>

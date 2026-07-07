@@ -83,14 +83,14 @@ export function Users() {
             <>
               <button
                 onClick={() => setEditingUser(user)}
-                className="text-primary-600 hover:text-primary-800 text-sm font-medium"
+                className="text-xs font-semibold text-primary-600 hover:text-primary-800 transition-pharaoh cursor-pointer"
               >
                 Edit
               </button>
               {user.id !== currentUser?.id && (
                 <button
                   onClick={() => setDeactivatingUser(user)}
-                  className="text-red-600 hover:text-red-800 text-sm font-medium"
+                  className="text-xs font-semibold text-crimson hover:text-red-800 transition-pharaoh cursor-pointer"
                 >
                   Deactivate
                 </button>
@@ -103,16 +103,17 @@ export function Users() {
   ];
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
+    <div className="space-y-8 animate-reveal-up">
+      <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-secondary-900">Users</h1>
-          <p className="mt-1 text-sm text-secondary-600">Manage system users.</p>
+          <h1 className="text-2xl font-serif font-bold text-secondary-900">Users</h1>
+          <p className="text-sm text-secondary-500 mt-1">Manage system users.</p>
+          <div className="h-0.5 w-10 bg-primary-500 mt-3" />
         </div>
         {currentUser?.role === "SUPER_ADMIN" ? (
           <button
             onClick={() => setIsCreateOpen(true)}
-            className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors"
+            className="btn-royal cursor-pointer"
           >
             Add User
           </button>
@@ -120,9 +121,9 @@ export function Users() {
       </div>
 
       {isLoading ? (
-        <div className="text-center py-12 text-secondary-500">Loading users...</div>
+        <div className="text-center py-12 text-secondary-500 font-medium animate-pulse">Loading users...</div>
       ) : (
-        <div className="bg-white rounded-lg border border-secondary-200">
+        <div className="stela-card overflow-hidden">
           <DataTable
             columns={columns}
             data={users}
@@ -151,7 +152,7 @@ export function Users() {
 
       <Modal isOpen={!!deactivatingUser} onClose={() => setDeactivatingUser(null)} title="Deactivate User">
         <div className="space-y-4">
-          <p className="text-sm text-secondary-600">
+          <p className="text-sm text-secondary-700 font-medium">
             Are you sure you want to deactivate <strong>{deactivatingUser?.name}</strong>?
             They won&apos;t be able to log in until reactivated.
           </p>
@@ -159,7 +160,7 @@ export function Users() {
             <button
               type="button"
               onClick={() => setDeactivatingUser(null)}
-              className="px-4 py-2 text-sm font-medium text-secondary-700 bg-secondary-100 rounded-lg hover:bg-secondary-200 transition-colors"
+              className="btn-ghost cursor-pointer"
             >
               Cancel
             </button>
@@ -167,7 +168,7 @@ export function Users() {
               type="button"
               onClick={() => deactivatingUser && deactivateMutation.mutate(deactivatingUser.id)}
               disabled={deactivateMutation.isPending}
-              className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 disabled:opacity-50 transition-colors"
+              className="btn-danger cursor-pointer disabled:opacity-50"
             >
               {deactivateMutation.isPending ? "Deactivating..." : "Deactivate"}
             </button>

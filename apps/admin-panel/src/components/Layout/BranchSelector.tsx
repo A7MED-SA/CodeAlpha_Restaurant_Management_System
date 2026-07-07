@@ -43,7 +43,7 @@ export function BranchSelector() {
     <select
       value={selected}
       onChange={handleChange}
-      className="rounded-md border border-secondary-300 bg-white px-3 py-1.5 text-sm text-secondary-700 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+      className="border border-secondary-200 bg-white px-3 py-1.5 text-sm text-secondary-700 transition-pharaoh focus:border-primary-500 focus:outline-none cursor-pointer"
     >
       {branches.map((b) => (
         <option key={b.id} value={b.id}>

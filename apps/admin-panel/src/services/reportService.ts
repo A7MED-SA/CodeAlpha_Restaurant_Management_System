@@ -26,6 +26,22 @@ export interface BranchComparison {
   orderCount: number;
 }
 
+export interface DailyBreakdown {
+  date: string;
+  revenue: number;
+  orders: number;
+}
+
+export interface FinancialSummary {
+  totalRevenue: number;
+  totalOrders: number;
+  averageOrderValue: number;
+  dailyBreakdown: DailyBreakdown[];
+  topItems: TopItem[];
+  startDate: string;
+  endDate: string;
+}
+
 export async function fetchDailySales(date?: string): Promise<DailySales> {
   const params = date ? { date } : {};
   const { data } = await apiClient.get("/reports/daily-sales", { params });
@@ -44,5 +60,10 @@ export async function fetchStockAlerts(): Promise<StockAlert[]> {
 
 export async function fetchBranchesComparison(startDate: string, endDate: string): Promise<BranchComparison[]> {
   const { data } = await apiClient.get("/reports/branches-comparison", { params: { startDate, endDate } });
+  return data.data;
+}
+
+export async function fetchFinancialSummary(startDate: string, endDate: string): Promise<FinancialSummary> {
+  const { data } = await apiClient.get("/reports/financial-summary", { params: { startDate, endDate } });
   return data.data;
 }

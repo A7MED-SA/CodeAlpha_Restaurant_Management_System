@@ -21,7 +21,7 @@ export function DeactivateModal({
     <Modal isOpen={isOpen} onClose={onClose} title="Deactivate Branch">
       <div className="space-y-4">
         {activeOrders !== undefined && activeOrders > 0 && (
-          <div className="p-3 rounded-md bg-yellow-50 text-yellow-800 text-sm">
+          <div className="border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
             <strong>Warning:</strong> This branch has {activeOrders} active order(s).
             Deactivating will prevent new orders but won&apos;t cancel existing ones.
           </div>
@@ -32,11 +32,11 @@ export function DeactivateModal({
           Staff won&apos;t be able to use this branch until it&apos;s reactivated.
         </p>
 
-        <div className="flex justify-end gap-3">
+        <div className="flex justify-end gap-3 mt-4 pt-4 border-t border-secondary-100">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-sm font-medium text-secondary-700 bg-secondary-100 rounded-lg hover:bg-secondary-200 transition-colors"
+            className="btn-ghost cursor-pointer"
           >
             Cancel
           </button>
@@ -44,7 +44,7 @@ export function DeactivateModal({
             type="button"
             onClick={onConfirm}
             disabled={isSubmitting}
-            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 disabled:opacity-50 transition-colors"
+            className="btn-danger cursor-pointer"
           >
             {isSubmitting ? "Deactivating..." : "Deactivate"}
           </button>

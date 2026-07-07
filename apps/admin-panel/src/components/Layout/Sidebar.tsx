@@ -31,30 +31,33 @@ export function Sidebar() {
   );
 
   return (
-    <aside className="flex w-64 flex-col border-r border-secondary-200 bg-white">
-      <div className="flex h-16 items-center border-b border-secondary-200 px-6">
-        <svg className="h-8 w-8 text-primary-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.015A3.001 3.001 0 0021 9.349M12 3v3" />
+    <aside className="flex w-64 flex-col bg-granite text-white">
+      <div className="flex h-16 items-center border-b border-white/10 px-5">
+        <svg className="h-7 w-7 text-primary-500" viewBox="0 0 32 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M2 10c5-7 23-7 28 0" strokeLinecap="round"/>
+          <path d="M5 12c4-4 18-4 22 0c-4 4-18 4-22 0z"/>
+          <circle cx="16" cy="12" r="2.5" fill="currentColor" stroke="none"/>
+          <path d="M16 16v4c0 1.5-2.5 1.5-2.5 0" strokeLinecap="round"/>
         </svg>
-        <span className="ml-2 text-lg font-bold text-secondary-900">
-          RMS Admin
+        <span className="ml-3 text-base font-serif font-semibold text-primary-200 tracking-wide">
+          RMS
         </span>
       </div>
-      <nav className="flex-1 space-y-1 px-3 py-4">
+      <nav className="flex-1 py-4 px-0 space-y-0.5">
         {filteredItems.map((item) => {
           const isActive = location.pathname === item.path;
           return (
             <Link
               key={item.path}
               to={item.path}
-              className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 py-2.5 px-5 text-sm font-medium transition-pharaoh relative border-l-[3px] ${
                 isActive
-                  ? "bg-primary-50 text-primary-700"
-                  : "text-secondary-600 hover:bg-secondary-100 hover:text-secondary-900"
+                  ? "border-primary-500 text-primary-300 bg-white/5"
+                  : "border-transparent text-secondary-400 hover:text-white hover:bg-white/5"
               }`}
             >
               <svg
-                className="h-5 w-5 shrink-0"
+                className="h-[18px] w-[18px] shrink-0 opacity-80"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
@@ -62,7 +65,7 @@ export function Sidebar() {
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d={item.icon} />
               </svg>
-              {item.label}
+              <span>{item.label}</span>
             </Link>
           );
         })}

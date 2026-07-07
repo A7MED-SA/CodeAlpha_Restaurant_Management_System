@@ -40,13 +40,13 @@ export function InventoryForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
-        <label htmlFor="itemName" className="block text-sm font-medium text-secondary-700">
+        <label htmlFor="itemName" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Item Name
         </label>
         <input
           id="itemName"
           {...register("itemName")}
-          className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full"
         />
         {errors.itemName && (
           <p className="mt-1 text-sm text-red-600">{errors.itemName.message}</p>
@@ -54,14 +54,14 @@ export function InventoryForm({
       </div>
 
       <div>
-        <label htmlFor="unit" className="block text-sm font-medium text-secondary-700">
+        <label htmlFor="unit" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Unit
         </label>
         <input
           id="unit"
           {...register("unit")}
           placeholder="e.g. kg, liters, pcs"
-          className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full"
         />
         {errors.unit && (
           <p className="mt-1 text-sm text-red-600">{errors.unit.message}</p>
@@ -70,7 +70,7 @@ export function InventoryForm({
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label htmlFor="quantityInStock" className="block text-sm font-medium text-secondary-700">
+          <label htmlFor="quantityInStock" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
             Quantity in Stock
           </label>
           <input
@@ -78,14 +78,14 @@ export function InventoryForm({
             type="number"
             step="0.01"
             {...register("quantityInStock", { valueAsNumber: true })}
-            className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+            className="w-full"
           />
           {errors.quantityInStock && (
             <p className="mt-1 text-sm text-red-600">{errors.quantityInStock.message}</p>
           )}
         </div>
         <div>
-          <label htmlFor="reorderThreshold" className="block text-sm font-medium text-secondary-700">
+          <label htmlFor="reorderThreshold" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
             Reorder Threshold
           </label>
           <input
@@ -93,7 +93,7 @@ export function InventoryForm({
             type="number"
             step="0.01"
             {...register("reorderThreshold", { valueAsNumber: true })}
-            className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+            className="w-full"
           />
           {errors.reorderThreshold && (
             <p className="mt-1 text-sm text-red-600">{errors.reorderThreshold.message}</p>
@@ -102,28 +102,28 @@ export function InventoryForm({
       </div>
 
       <div>
-        <label htmlFor="supplier" className="block text-sm font-medium text-secondary-700">
+        <label htmlFor="supplier" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Supplier
         </label>
         <input
           id="supplier"
           {...register("supplier")}
-          className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full"
         />
       </div>
 
-      <div className="flex justify-end gap-3 pt-2">
+      <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-secondary-100">
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 text-sm font-medium text-secondary-700 bg-secondary-100 rounded-md hover:bg-secondary-200 transition-colors"
+          className="btn-ghost cursor-pointer"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={!isValid || isLoading}
-          className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700 disabled:opacity-50 transition-colors"
+          className="btn-royal cursor-pointer"
         >
           {isLoading ? "Saving..." : "Save"}
         </button>

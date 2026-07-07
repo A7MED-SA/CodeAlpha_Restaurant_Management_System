@@ -35,13 +35,13 @@ export function ReservationForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
-        <label htmlFor="customerName" className="block text-sm font-medium text-secondary-700">
+        <label htmlFor="customerName" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Customer Name
         </label>
         <input
           id="customerName"
           {...register("customerName")}
-          className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full"
         />
         {errors.customerName && (
           <p className="mt-1 text-sm text-red-600">{errors.customerName.message}</p>
@@ -49,14 +49,14 @@ export function ReservationForm({
       </div>
 
       <div>
-        <label htmlFor="phoneNumber" className="block text-sm font-medium text-secondary-700">
+        <label htmlFor="phoneNumber" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Phone Number
         </label>
         <input
           id="phoneNumber"
           {...register("phoneNumber")}
           placeholder="01xxxxxxxxx"
-          className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full"
         />
         {errors.phoneNumber && (
           <p className="mt-1 text-sm text-red-600">{errors.phoneNumber.message}</p>
@@ -65,7 +65,7 @@ export function ReservationForm({
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label htmlFor="numberOfGuests" className="block text-sm font-medium text-secondary-700">
+          <label htmlFor="numberOfGuests" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
             Number of Guests
           </label>
           <input
@@ -74,7 +74,7 @@ export function ReservationForm({
             min={1}
             max={20}
             {...register("numberOfGuests")}
-            className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+            className="w-full"
           />
           {errors.numberOfGuests && (
             <p className="mt-1 text-sm text-red-600">{errors.numberOfGuests.message}</p>
@@ -82,13 +82,13 @@ export function ReservationForm({
         </div>
 
         <div>
-          <label htmlFor="tableId" className="block text-sm font-medium text-secondary-700">
+          <label htmlFor="tableId" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
             Table
           </label>
           <select
             id="tableId"
             {...register("tableId")}
-            className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+            className="w-full"
           >
             <option value="">Select a table</option>
             {tables.map((t) => (
@@ -104,7 +104,7 @@ export function ReservationForm({
       </div>
 
       <div>
-        <label htmlFor="reservationDate" className="block text-sm font-medium text-secondary-700">
+        <label htmlFor="reservationDate" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Date & Time
         </label>
         <input
@@ -112,25 +112,25 @@ export function ReservationForm({
           type="datetime-local"
           min={new Date().toISOString().slice(0, 16)}
           {...register("reservationDate")}
-          className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full"
         />
         {errors.reservationDate && (
           <p className="mt-1 text-sm text-red-600">{errors.reservationDate.message}</p>
         )}
       </div>
 
-      <div className="flex justify-end gap-3 pt-2">
+      <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-secondary-100">
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 text-sm font-medium text-secondary-700 bg-secondary-100 rounded-md hover:bg-secondary-200 transition-colors"
+          className="btn-ghost cursor-pointer"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={!isValid || isLoading}
-          className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700 disabled:opacity-50 transition-colors"
+          className="btn-royal cursor-pointer"
         >
           {isLoading ? "Creating..." : "Create Reservation"}
         </button>

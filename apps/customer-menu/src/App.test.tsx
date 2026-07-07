@@ -78,7 +78,7 @@ describe("MenuView", () => {
     expect(screen.getByText("Margherita")).toBeInTheDocument();
     expect(screen.getByText("Pepperoni")).toBeInTheDocument();
     expect(screen.getByText("Classic tomato & mozzarella")).toBeInTheDocument();
-    expect(screen.getByText("$12.99")).toBeInTheDocument();
+    expect(screen.getByText("EGP 12.99")).toBeInTheDocument();
   });
 
   it("shows NotFound for invalid qrToken", async () => {

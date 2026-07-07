@@ -67,28 +67,28 @@ export function Modal({ isOpen, onClose, title, children, size = "md" }: ModalPr
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="fixed inset-0 bg-black/50" aria-hidden="true" onClick={onClose} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" aria-hidden="true" onClick={onClose} />
       <div
         ref={modalRef}
-        className={`relative bg-white rounded-lg border border-secondary-200 shadow-xl w-full mx-4 ${sizeClasses[size]}`}
+        className={`relative w-full bg-white border-t-4 border-t-primary-500 shadow-2xl animate-reveal-up ${sizeClasses[size]}`}
         role="dialog"
         aria-modal="true"
         aria-label={title}
       >
-        <div className="p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-secondary-900">{title}</h2>
-            <button
-              onClick={onClose}
-              className="p-2 text-secondary-400 hover:text-secondary-600 transition-colors rounded"
-              aria-label="Close"
-            >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
+        <div className="flex items-center justify-between px-6 pt-5 pb-0">
+          <h2 className="text-xl font-serif font-semibold text-secondary-900">{title}</h2>
+          <button
+            onClick={onClose}
+            className="p-1 text-secondary-400 hover:text-secondary-600 transition-pharaoh"
+            aria-label="Close"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div className="px-6 py-5">
           {children}
         </div>
       </div>

@@ -200,7 +200,10 @@ export async function updateOrderStatus(
 
   return prisma.order.update({
     where: { id },
-    data: { status: newStatus as any },
+    data: {
+      status: newStatus as any,
+      ...(newStatus === "PAID" ? { paymentStatus: "PAID" } : {}),
+    },
     include: { table: { select: { tableNumber: true } } },
   });
 }

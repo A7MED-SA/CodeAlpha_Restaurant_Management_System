@@ -60,13 +60,13 @@ export function MenuItemForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-h-[70vh] overflow-y-auto">
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-secondary-700">
+        <label htmlFor="name" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Name
         </label>
         <input
           id="name"
           {...register("name")}
-          className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full"
         />
         {errors.name && (
           <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>
@@ -74,20 +74,20 @@ export function MenuItemForm({
       </div>
 
       <div>
-        <label htmlFor="description" className="block text-sm font-medium text-secondary-700">
+        <label htmlFor="description" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Description
         </label>
         <textarea
           id="description"
           rows={2}
           {...register("description")}
-          className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full"
         />
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label htmlFor="price" className="block text-sm font-medium text-secondary-700">
+          <label htmlFor="price" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
             Price
           </label>
           <input
@@ -95,20 +95,20 @@ export function MenuItemForm({
             type="number"
             step="0.01"
             {...register("price", { valueAsNumber: true })}
-            className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+            className="w-full"
           />
           {errors.price && (
             <p className="mt-1 text-sm text-red-600">{errors.price.message}</p>
           )}
         </div>
         <div>
-          <label htmlFor="category" className="block text-sm font-medium text-secondary-700">
+          <label htmlFor="category" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
             Category
           </label>
           <select
             id="category"
             {...register("category")}
-            className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+            className="w-full"
           >
             <option value="">Select category</option>
             {CATEGORIES.map((cat) => (
@@ -124,14 +124,14 @@ export function MenuItemForm({
       </div>
 
       <div>
-        <label htmlFor="imageUrl" className="block text-sm font-medium text-secondary-700">
+        <label htmlFor="imageUrl" className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider mb-1">
           Image URL
         </label>
         <input
           id="imageUrl"
           {...register("imageUrl")}
           placeholder="https://..."
-          className="mt-1 block w-full rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full"
         />
         {errors.imageUrl && (
           <p className="mt-1 text-sm text-red-600">{errors.imageUrl.message}</p>
@@ -140,13 +140,13 @@ export function MenuItemForm({
 
       <div>
         <div className="flex items-center justify-between mb-2">
-          <label className="block text-sm font-medium text-secondary-700">
+          <label className="block text-xs font-semibold text-secondary-500 uppercase tracking-wider">
             Ingredients
           </label>
           <button
             type="button"
             onClick={() => append({ inventoryItemId: "", quantityUsed: 1 })}
-            className="text-xs text-primary-600 hover:text-primary-800 font-medium"
+            className="text-xs font-semibold text-primary-600 hover:text-primary-800 transition-pharaoh cursor-pointer"
           >
             + Add Ingredient
           </button>
@@ -159,7 +159,7 @@ export function MenuItemForm({
             <div key={field.id} className="flex gap-2 items-start">
               <select
                 {...register(`ingredients.${index}.inventoryItemId`)}
-                className="flex-1 rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                className="flex-1"
               >
                 <option value="">Select inventory item</option>
                 {inventoryItems.map((inv) => (
@@ -173,13 +173,13 @@ export function MenuItemForm({
                 step="0.01"
                 placeholder="Qty"
                 {...register(`ingredients.${index}.quantityUsed`, { valueAsNumber: true })}
-                className="w-24 rounded-md border border-secondary-300 px-3 py-2 text-sm shadow-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                className="w-24"
               />
               {fields.length > 1 && (
                 <button
                   type="button"
                   onClick={() => remove(index)}
-                  className="p-2 text-red-500 hover:text-red-700"
+                  className="p-2 text-crimson hover:text-red-800 transition-pharaoh cursor-pointer"
                   aria-label="Remove ingredient"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -192,18 +192,18 @@ export function MenuItemForm({
         </div>
       </div>
 
-      <div className="flex justify-end gap-3 pt-2 border-t border-secondary-200">
+      <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-secondary-100">
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 text-sm font-medium text-secondary-700 bg-secondary-100 rounded-md hover:bg-secondary-200 transition-colors"
+          className="btn-ghost cursor-pointer"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={!isValid || isLoading}
-          className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700 disabled:opacity-50 transition-colors"
+          className="btn-royal cursor-pointer"
         >
           {isLoading ? "Saving..." : "Save"}
         </button>

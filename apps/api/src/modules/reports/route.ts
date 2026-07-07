@@ -112,4 +112,6 @@ router.get("/stock-alerts", authorize("BRANCH_MANAGER", "SUPER_ADMIN"), branchSc
  */
 router.get("/branches-comparison", authorize("SUPER_ADMIN"), validate(comparisonQuerySchema), reportsController.branchesComparison);
 
+router.get("/financial-summary", authorize("SUPER_ADMIN", "BRANCH_MANAGER"), branchScope, validate(comparisonQuerySchema), reportsController.financialSummary);
+
 export default router;

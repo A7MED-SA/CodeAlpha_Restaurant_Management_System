@@ -30,6 +30,16 @@ export async function stockAlerts(req: Request, res: Response, next: NextFunctio
   }
 }
 
+export async function financialSummary(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { startDate, endDate } = req.query as { startDate: string; endDate: string };
+    const result = await reportsService.getFinancialSummary(req.branchId!, startDate, endDate);
+    res.json({ success: true, data: result });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function branchesComparison(req: Request, res: Response, next: NextFunction) {
   try {
     const { startDate, endDate } = req.query as { startDate: string; endDate: string };

@@ -20,6 +20,13 @@ const STATUS_BADGE: Record<OrderStatus, { variant: "neutral" | "warning" | "info
   CANCELLED: { variant: "danger" },
 };
 
+const STATUS_BORDER: Record<string, string> = {
+  PENDING: "border-t-amber-400",
+  PREPARING: "border-t-sky-400",
+  READY: "border-t-emerald-400",
+  SERVED: "border-t-secondary-300",
+};
+
 function timeSince(dateStr: string): string {
   const diff = Date.now() - new Date(dateStr).getTime();
   const mins = Math.floor(diff / 60000);
@@ -50,11 +57,11 @@ export function OrderCard({
     order.status !== "PAID" && order.status !== "CANCELLED" && order.status !== "SERVED";
 
   return (
-    <div className="bg-white border border-secondary-200 rounded-lg p-4 shadow-sm">
+    <div className={`bg-white border border-secondary-200 border-t-[3px] ${STATUS_BORDER[order.status] ?? "border-t-secondary-300"} p-4 transition-pharaoh hover:shadow-md`}>
       <div className="flex items-start justify-between mb-2">
         <div>
-          <span className="text-sm text-secondary-500">Table</span>
-          <span className="ml-1 text-lg font-bold text-secondary-900">{order.table.tableNumber}</span>
+          <span className="text-xs text-secondary-400">Table</span>
+          <span className="ml-1.5 text-lg font-serif font-bold text-secondary-900">{order.table.tableNumber}</span>
         </div>
         <Badge variant={badge.variant}>{order.status}</Badge>
       </div>
@@ -63,16 +70,16 @@ export function OrderCard({
         {order.items.map((item, idx) => (
           <div key={item.id ?? idx} className="flex justify-between text-secondary-700">
             <span className="truncate">
-              <span className="font-medium">{item.quantity}x</span> {item.menuItem.name}
+              <span className="font-medium text-secondary-900">{item.quantity}x</span> {item.menuItem.name}
             </span>
-            {item.notes && <span className="text-xs text-secondary-400 italic line-clamp-1">{item.notes}</span>}
+            {item.notes && <span className="text-xs text-secondary-400 italic">{item.notes}</span>}
           </div>
         ))}
       </div>
 
-      <div className="flex items-center justify-between text-xs text-secondary-500 mb-3 border-t pt-2">
+      <div className="flex items-center justify-between text-xs text-secondary-400 mb-3 border-t border-secondary-100 pt-2">
         <span>{timeSince(order.createdAt)}</span>
-        <span className="font-semibold text-secondary-900">${total.toFixed(2)}</span>
+        <span className="font-semibold text-secondary-900">EGP {total.toFixed(2)}</span>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -81,7 +88,7 @@ export function OrderCard({
             type="button"
             onClick={() => onStatusChange(order.id, "PREPARING")}
             disabled={pendingStatusChange}
-            className="px-3 py-1.5 text-xs font-medium text-white bg-blue-600 rounded hover:bg-blue-700 transition-colors disabled:opacity-50"
+            className="btn-royal text-xs py-1.5 px-3"
           >
             Start Preparing
           </button>
@@ -92,7 +99,7 @@ export function OrderCard({
             type="button"
             onClick={() => onStatusChange(order.id, "READY")}
             disabled={pendingStatusChange}
-            className="px-3 py-1.5 text-xs font-medium text-white bg-green-600 rounded hover:bg-green-700 transition-colors disabled:opacity-50"
+            className="text-xs py-1.5 px-3 font-semibold text-white bg-nile-emerald border border-nile-emerald hover:bg-nile-emerald-light transition-pharaoh cursor-pointer disabled:opacity-50"
           >
             Mark Ready
           </button>
@@ -103,7 +110,7 @@ export function OrderCard({
             type="button"
             onClick={() => onStatusChange(order.id, "SERVED")}
             disabled={pendingStatusChange}
-            className="px-3 py-1.5 text-xs font-medium text-white bg-purple-600 rounded hover:bg-purple-700 transition-colors disabled:opacity-50"
+            className="btn-granite text-xs py-1.5 px-3"
           >
             Mark Served
           </button>
@@ -114,7 +121,7 @@ export function OrderCard({
             type="button"
             onClick={() => onStatusChange(order.id, "PAID")}
             disabled={pendingStatusChange}
-            className="px-3 py-1.5 text-xs font-medium text-white bg-emerald-600 rounded hover:bg-emerald-700 transition-colors disabled:opacity-50"
+            className="text-xs py-1.5 px-3 font-semibold text-white bg-nile-emerald border border-nile-emerald hover:bg-nile-emerald-light transition-pharaoh cursor-pointer disabled:opacity-50"
           >
             Mark Paid
           </button>
@@ -124,7 +131,7 @@ export function OrderCard({
           <button
             type="button"
             onClick={() => onAddItems(order)}
-            className="px-3 py-1.5 text-xs font-medium text-secondary-700 bg-secondary-100 rounded hover:bg-secondary-200 transition-colors"
+            className="btn-ghost text-xs py-1.5 px-3"
           >
             Add Items
           </button>
@@ -135,9 +142,9 @@ export function OrderCard({
             type="button"
             onClick={() => onCancel(order.id)}
             disabled={pendingCancel}
-            className="px-3 py-1.5 text-xs font-medium text-red-600 bg-red-50 rounded hover:bg-red-100 transition-colors disabled:opacity-50"
+            className="btn-danger text-xs py-1.5 px-3"
           >
-            Cancel Order
+            Cancel
           </button>
         )}
       </div>
